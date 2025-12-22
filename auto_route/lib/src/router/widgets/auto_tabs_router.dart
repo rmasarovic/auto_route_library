@@ -345,10 +345,7 @@ class _AutoTabsRouterIndexedStackState extends AutoTabsRouterState<_AutoTabsRout
             animation: _animation,
             navigatorObservers: _navigatorObservers,
             itemBuilder: (BuildContext context, int index) {
-              return KeepAliveTab(
-                key: ValueKey(index),
-                page: stack[index],
-              );
+              return stack[index].buildPage(context);
             },
             stack: stack,
           );
@@ -927,10 +924,7 @@ class KeepAliveTabState extends State<KeepAliveTab> with AutomaticKeepAliveClien
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return Semantics(
-      role: SemanticsRole.tabPanel,
-      child: _load ? widget.page.buildPage(context) : const SizedBox.shrink(),
-    );
+    return _load ? widget.page.buildPage(context) : const SizedBox.shrink();
   }
 
   @override
